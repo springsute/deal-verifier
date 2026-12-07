@@ -1,0 +1,21 @@
+{
+  "name": "deal-verifier",
+  "version": "1.0.0",
+  "description": "Paste a product URL. Deal Verifier reads the price and asks Grok whether the sale is real.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT",
+  "private": false
+}

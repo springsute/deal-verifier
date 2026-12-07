@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deal Verifier</title>
+    <meta
+      name="description"
+      content="Paste a product link. Deal Verifier reads the price and asks Grok whether the sale is real."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="band">
+      <div class="wrap">
+      <header class="header">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 9h10.4l7.6 7.6-10.4 10.4L6 19.6V9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="11.2" cy="13.6" r="1.2" fill="#e4c48a"/>
+          </svg>
+          <div>
+            <p class="kicker">Deal Verifier</p>
+            <h1>Is that sale actually a sale?</h1>
+          </div>
+        </div>
+        <p class="mode" id="mode-pill">Checking mode…</p>
+      </header>
+      <p class="lede">
+        Paste a product link. The page is read for the current price and any crossed-out “was” price,
+        then Grok decides whether the discount holds up.
+      </p>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <form id="lookup" class="lookup">
+        <label class="sr" for="url">Product URL</label>
+        <input
+          id="url"
+          name="url"
+          type="url"
+          inputmode="url"
+          placeholder="https://www.bestbuy.com/site/…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="primary" type="submit">Check the deal</button>
+      </form>
+      <div class="links">
+        <button class="textish" type="button" id="sample">Try the sample listing</button>
+        <button class="textish" type="button" id="manual-toggle">Enter a price yourself</button>
+      </div>
+
+      <form id="manual" class="manual" hidden>
+        <div class="manual-head">
+          <h2>Enter the listing</h2>
+          <p>Use this when a store blocks the fetch, or the price is only drawn in the browser.</p>
+        </div>
+        <div class="fields">
+          <label>
+            Product name
+            <input id="manual-name" name="name" type="text" maxlength="200" required />
+          </label>
+          <label>
+            Current price
+            <input id="manual-price" name="price" type="text" inputmode="decimal" placeholder="499.00" required />
+          </label>
+          <label>
+            Was / list price
+            <input id="manual-was" name="listPrice" type="text" inputmode="decimal" placeholder="Optional" />
+          </label>
+          <label>
+            Seller
+            <input id="manual-seller" name="seller" type="text" maxlength="120" placeholder="Optional" />
+          </label>
+          <label>
+            Currency
+            <select id="manual-currency" name="currency">
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" type="submit">Judge this price</button>
+      </form>
+
+      <p id="status" class="status" role="status" hidden></p>
+      <div id="result" class="result" aria-live="polite"></div>
+    </main>
+
+    <footer class="wrap footer">
+      <p>
+        Live mode calls Grok on the xAI API with web search and lists the pages it used.
+        Demo mode runs entirely on this machine when <code>XAI_API_KEY</code> is not set.
+      </p>
+    </footer>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
